@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodie – Food Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🍽 Foodie</h1><nav><button onclick="showSection('restaurants')">Restaurants</button><button onclick="showSection('cart')">Cart</button><button onclick="showSection('orders')">My Orders</button><button onclick="showSection('account')">Account</button></nav></header>
+<main>
+  <section id="message" class="message"></section>
+  <section id="account" class="panel">
+    <h2>Welcome to Foodie</h2><p>Create an account or log in to order food.</p>
+    <div class="two">
+      <form onsubmit="register(event)"><h3>Register</h3><input id="regName" placeholder="Full name" required><input id="regEmail" type="email" placeholder="Email" required><input id="regPassword" type="password" placeholder="Password (6+ characters)" required><input id="regPhone" placeholder="Phone"><input id="regAddress" placeholder="Delivery address"><button>Create account</button></form>
+      <form onsubmit="login(event)"><h3>Login</h3><input id="loginEmail" type="email" placeholder="Email" required><input id="loginPassword" type="password" placeholder="Password" required><button>Login</button><button type="button" class="secondary" onclick="logout()">Logout</button></form>
+    </div>
+  </section>
+  <section id="restaurants" class="panel"><h2>Restaurants</h2><button onclick="loadRestaurants()">Refresh restaurants</button><div id="restaurantList" class="cards"></div></section>
+  <section id="menu" class="panel"><h2 id="menuTitle">Food menu</h2><div id="foodList" class="cards"></div></section>
+  <section id="cart" class="panel"><h2>Shopping cart</h2><div id="cartList"></div><input id="deliveryAddress" placeholder="Delivery address"><select id="paymentMethod"><option>Demo Online Payment</option><option>Cash on Delivery</option></select><button onclick="placeOrder()">Place order</button></section>
+  <section id="orders" class="panel"><h2>My orders and tracking</h2><button onclick="loadOrders()">Refresh orders</button><div id="orderList"></div></section>
+</main>
+<footer>Foodie Demo Project · Monolithic Architecture</footer>
+<script src="script.js"></script>
+</body></html>
